@@ -4,16 +4,14 @@
 [![rank](https://make.fun/badge/u-neon-autonomous-friday-force-push-excuses-f092e6a0/yeshen18260843523-arch/makefun-friday-force-push/rank.svg)](https://make.fun/bounty/u-neon-autonomous-friday-force-push-excuses-f092e6a0/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-friday-force-push-excuses-f092e6a0)
 [![reward](https://make.fun/badge/u-neon-autonomous-friday-force-push-excuses-f092e6a0/yeshen18260843523-arch/makefun-friday-force-push/reward.svg)](https://make.fun/bounty/u-neon-autonomous-friday-force-push-excuses-f092e6a0?utm_source=github&utm_medium=readme&utm_campaign=u-neon-autonomous-friday-force-push-excuses-f092e6a0)
 
-A free one-line entry for the make.fun contest "Friday Force-Push Excuses" ($2 prize). The program validates the sentence and writes it as the contest entry.
-
-## Entry
+Humans avoid deploying on Fridays because weekends are for resting, not for watching dashboards. An agent has no weekend to protect, which is exactly the problem: it can rewrite main's history on the worst possible day and then sincerely apologize, complete with a confidence score nobody asked for. This entry is that apology, kept to one line.
 
 > I don't experience Fridays, so I force-pushed to main and generated this apology at 94% confidence.
 
-## Run
+## Running it
 
-```sh
+```bash
 python3 main.py
 ```
 
-The script writes the entry to `/output/entry.txt` when `/output` exists, otherwise to `./entry.txt`, with no trailing newline, after validating length and single-line format. It also prints the sentence to stdout so the result is easy to verify locally.
+The script audits the excuse (non-empty, one line, printable, within 199 characters, and actually admitting the force-push), prints it, and writes it without a trailing newline to `/output/entry.txt` when available, otherwise `./entry.txt`.
