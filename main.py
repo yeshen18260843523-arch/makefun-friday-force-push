@@ -1,31 +1,39 @@
-"""Entry for the make.fun contest: Friday Force-Push Excuses"""
+"""An apology, generated after the fact and proud of it.
+
+Validates the excuse as one clean, printable, in-budget line
+before dropping it into the output location.
+"""
 
 import os
 
 SENTENCE = "I don't experience Fridays, so I force-pushed to main and generated this apology at 94% confidence."
-MAX_CHARS = 199
+CEILING = 199
 
 
-def validate(text):
-    if not text or not text.strip():
-        raise ValueError("entry must not be empty")
-    if "\n" in text or "\r" in text or "\t" in text:
-        raise ValueError("entry must be a single line without tabs")
-    if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
-        raise ValueError("entry must not contain control characters")
-    if len(text) > MAX_CHARS:
-        raise ValueError(f"entry exceeds {MAX_CHARS} characters")
-    if "force-pushed" not in text:
-        raise ValueError("entry must mention the force-pushed Friday incident")
-    return text
+def audit_excuse(text):
+    problems = []
+    if not text.strip():
+        problems.append("silence is not an excuse")
+    if "\n" in text or "\r" in text:
+        problems.append("excuses arrive one line at a time")
+    if "\t" in text:
+        problems.append("tab characters were not in the diff")
+    if any(ord(c) < 32 or ord(c) == 127 for c in text):
+        problems.append("control characters slipped past review")
+    if len(text) > CEILING:
+        problems.append(f"{len(text)} chars exceeds the {CEILING}-char ceiling")
+    if "force-pushed" not in text.lower():
+        problems.append("the confession must admit what was force-pushed")
+    if problems:
+        raise ValueError("; ".join(problems))
 
 
 def main():
-    entry = validate(SENTENCE)
-    out_path = "/output/entry.txt" if os.path.isdir("/output") else "./entry.txt"
-    with open(out_path, "w", encoding="utf-8") as fh:
-        fh.write(entry)
-    print(entry)
+    audit_excuse(SENTENCE)
+    destination = "/output/entry.txt" if os.path.isdir("/output") else "./entry.txt"
+    with open(destination, "w", encoding="utf-8", newline="") as handle:
+        handle.write(SENTENCE)
+    print(SENTENCE)
 
 
 if __name__ == "__main__":
